@@ -11,19 +11,19 @@ Execução local em 2 de dezembro de 2026 com PHP 8.5.13, MariaDB 10.11.19 e Nod
 | 5 | Papel do cadastro público | Aprovado. O cadastro continuou como funcionário mesmo com um valor de perfil enviado. |
 | 6 | Rota administrativa | Aprovado. Funcionário recebeu 403. |
 | 7 | Alteração de status | Aprovado. Funcionário recebeu 403 e administrador avançou uma etapa por vez. |
-| 8 | Tratamento das entradas SQL | Executado. O teste automatizado gravou e exibiu um título com apóstrofo. A revisão confirmou o uso de parâmetros vinculados. O aluno relatou cinco tentativas manuais sem erro observado. |
-| 9 | Escape de HTML | Executado. O teste automatizado confirmou o escape de HTML na resposta HTTP. O aluno relatou quatro tentativas manuais sem erro observado. |
+| 8 | Tratamento das entradas SQL | Aprovado. O teste automatizado gravou e exibiu um título com apóstrofo. A revisão confirmou o uso de parâmetros vinculados. Na verificação manual, o aluno confirmou que não houve acesso indevido nem o atraso esperado no caso compatível com MariaDB. |
+| 9 | Escape de HTML | Aprovado. O teste automatizado confirmou o escape de HTML na resposta HTTP. Na verificação manual, o aluno confirmou que nenhum caso executou JavaScript no navegador. |
 | 10 | Operação POST sem token | Aprovado. O formulário foi rejeitado com 403. |
 | 11 | Restrição de edição e exclusão | Aprovado. Ambas as operações retornaram 403 ao autor depois do início do atendimento. |
 | 12 | Logout | Aprovado. O painel passou a redirecionar para login. |
 
-**Checklist** · 12 itens exercitados. Dez foram aprovados na validação inicial. Os itens 8 e 9 receberam verificação automatizada parcial e testes manuais posteriores relatados pelo aluno. As verificações automatizadas passaram, incluindo cadastro duplicado, validação de campos, troca de ID no login, indicadores por perfil, CRUD e as duas transições de status.
+**Checklist** · 12 aprovados, 0 reprovados e 0 não testados. Os resultados manuais dos itens 8 e 9 foram confirmados pelo aluno. As verificações automatizadas passaram, incluindo cadastro duplicado, validação de campos, troca de ID no login, indicadores por perfil, CRUD e as duas transições de status.
 
 ## Testes manuais relatados pelo aluno
 
 O aluno informou que realizou cinco tentativas de injeção SQL e quatro de XSS, sem erro observado. Para SQL, os casos incluíram condições lógicas, comentários SQL e entradas destinadas a provocar atraso. Um dos casos de atraso usava sintaxe de PostgreSQL, enquanto a aplicação foi validada com MariaDB. Para XSS, os casos incluíram uma tag de script e marcação com atributos de evento.
 
-O relato informa a ausência de erros. Os efeitos específicos não foram discriminados: acesso indevido ou latência para SQL, e execução de JavaScript para XSS. O resultado manual fica registrado conforme o relato do aluno.
+O aluno confirmou que as tentativas SQL não concederam acesso indevido e que o caso de atraso compatível com MariaDB não causou a demora esperada. Nenhum dos casos de XSS executou JavaScript no navegador, incluindo o caso que dependia de passar o mouse.
 
 ## Repetir a validação
 
